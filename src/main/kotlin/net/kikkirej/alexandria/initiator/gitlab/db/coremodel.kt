@@ -1,7 +1,7 @@
 package net.kikkirej.alexandria.initiator.gitlab.db
 
 import java.sql.Timestamp
-import javax.persistence.*
+import jakarta.persistence.*
 
 @Entity(name = "source")
 class Source(@Id var id: Long,

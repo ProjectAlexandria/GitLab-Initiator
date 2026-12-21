@@ -56,7 +56,7 @@ class GitLabFacade {
     }
 
     private fun getRelevantGroups(groupApi: GroupApi, groupId: String, groupList: MutableList<Group>) {
-        val group = groupApi.getGroup(groupId.toInt())
+        val group = groupApi.getGroup(groupId.toLong())
         groupList.add(group)
         val subGroups = groupApi.getSubGroups(groupId)
         for (subGroup in subGroups){
@@ -94,7 +94,7 @@ class GitLabFacade {
 //        return Stream.concat(projectStream, subGroupProjectStream)
 //    }
 
-    private fun getBranches(gitlabApi: GitLabApi, projectId: Int): Stream<Branch> {
+    private fun getBranches(gitlabApi: GitLabApi, projectId: Long): Stream<Branch> {
         return gitlabApi.repositoryApi.getBranches(projectId).stream()
     }
 
