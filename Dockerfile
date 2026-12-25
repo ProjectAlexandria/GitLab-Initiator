@@ -1,11 +1,9 @@
-FROM eclipse-temurin:25 as build
+FROM maven:3-eclipse-temurin-25 AS build
 
-COPY mvnw .
-COPY .mvn .mvn
 COPY pom.xml .
 COPY src src
 
-RUN chmod +x ./mvnw && ./mvnw clean install
+RUN mvn -B -ntp clean install
 
 FROM eclipse-temurin:25
 
